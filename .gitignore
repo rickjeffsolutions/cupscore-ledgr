@@ -1,0 +1,106 @@
+# cupscore-ledgr .gitignore
+# started from the python template but added a lot of stuff manually
+# last touched: Nils was complaining we kept committing .env files, so here we are
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# venvs — Fatima uses .venv, I use env/, Jonas uses venv/, nobody agrees
+env/
+.env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# --- secrets / config — PLEASE do not commit these again ---
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+config/secrets.yml
+config/secrets.json
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+# TODO: also block *.cfg? check with Dmitri, some of those have api keys hardcoded (#CR-2291)
+
+# --- IDE ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# 왜 항상 DS_Store가 올라가냐 진짜
+
+# --- node (frontend scoring dashboard thing, yes we have one now) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm
+.yarn/cache
+.yarn/unplugged
+dist/
+.next/
+out/
+
+# --- logs ---
+*.log
+logs/
+log/
+
+# --- db / local data ---
+*.sqlite
+*.sqlite3
+*.db
+local_data/
+roast_profiles/local/
+# nie commituj lokalnych profili, to nie jest backup - 2024-11-08
+
+# --- test artifacts ---
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+*.coveralls.json
+
+# --- misc ---
+*.bak
+*.tmp
+*.orig
+scratch/
+_scratch/
+# TODO: clean up the scratch/ folder before 1.0, there's a notebook in there from like march
